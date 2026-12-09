@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Dev Portfolio</title>
+<meta name="description" content="Ganna El-Tahery, an 8th grade student in Egypt. Portfolio of websites, skills and contact details.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single centered column, sticky nav, hero with a code-window card, then About / Projects (screenshot cards) / Skills / Contact. Dark first. */
+:root {
+  --bg: #0d1117;
+  --surface: #151b24;
+  --surface-2: #1b2330;
+  --line: #263041;
+  --fg: #e6ebf2;
+  --muted: #92a0b5;
+  --accent: #6aa9ff;
+  --accent-ink: #08111f;
+  --ok: #5fd4a0;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f8fb; --surface: #ffffff; --surface-2: #eef2f8; --line: #d9e0ea;
+    --fg: #121a26; --muted: #55637a; --accent: #1f5fd1; --accent-ink: #ffffff; --ok: #12805a;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f8fb; --surface: #ffffff; --surface-2: #eef2f8; --line: #d9e0ea;
+  --fg: #121a26; --muted: #55637a; --accent: #1f5fd1; --accent-ink: #ffffff; --ok: #12805a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 40px;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav-in { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { font-family: var(--font-display); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+.logo span { color: var(--accent); }
+.links { display: flex; gap: 20px; flex-wrap: wrap; }
+.links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.links a:hover { color: var(--fg); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding-block: 72px 64px; }
+.hero > * { min-width: 0; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; background: var(--surface); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+h1 { font-family: var(--font-display); font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; margin: 20px 0 16px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.code { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.code-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.code-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.code pre { margin: 0; padding: 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; overflow-x: auto; }
+.k { color: var(--accent); } .s { color: var(--ok); } .c { color: var(--muted); }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+h2 { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.about > * { min-width: 0; }
+.about p { margin: 0 0 14px; color: var(--muted); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts li:last-child { border-bottom: 0; }
+.facts span:first-child { color: var(--muted); }
+.facts span:last-child { text-align: right; font-weight: 500; }
+
+/* project cards */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.card:hover { border-color: var(--accent); }
+.shot { display: block; aspect-ratio: 2.35 / 1; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.shot.empty { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--muted); font-family: var(--font-display); font-size: 1.1rem; }
+.body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 0; }
+.card h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+.visit { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+.visit:hover { text-decoration: underline; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills .chip { font-family: var(--font-body); font-size: 14px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); }
+
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.contact > * { min-width: 0; }
+.mail { font-family: var(--font-mono); font-size: 15px; word-break: break-all; }
+.mails { display: grid; gap: 12px; }
+.mailrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn.copy { padding: 6px 14px; font-size: 13px; }
+.contact .btn { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.contact .btn:hover { background: var(--accent); filter: brightness(1.1); }
+.contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+button.btn { font-family: inherit; color: var(--fg); cursor: pointer; }
+footer { padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .hero, .about { grid-template-columns: 1fr; }
+  .hero { padding-block: 48px 40px; }
+  .links { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">ganna<span>.dev</span></a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="tag"><span class="dot"></span> 8th grade · Web projects</span>
+      <h1>Hi, I'm <em>Ganna El-Tahery</em>. I build websites.</h1>
+      <p class="lead">I'm an 8th grade student in Egypt. Below are the websites I've published so far, about space, school, food, trading and AI. Open any of them to try it.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my websites</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="code" aria-hidden="true">
+      <div class="code-bar"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> me = {
+  grade: <span class="s">"8th"</span>,
+  websites: <span class="s">7</span>,
+  hostedOn: <span class="s">"GitHub Pages"</span>,
+  next: <span class="s">"a new idea"</span>
+};
+
+<span class="c">// next project loading...</span></pre>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p class="sub">A short intro.</p>
+    <div class="about">
+      <div>
+        <p>I'm in 8th grade in Egypt and I make websites. Each project here is a real page that is live online, so you can open it and look around.</p>
+        <p>My sites cover space, a school platform, a trading app, food menus and an AI idea. I pick topics I find interesting and try to make them look good.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Level</span><span>Grade 8 student</span></li>
+        <li><span>Websites</span><span>7, all live online</span></li>
+        <li><span>Topics</span><span>Space, school, food, trading, AI</span></li>
+        <li><span>Hosted on</span><span>GitHub Pages</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Seven websites I've built. Click a card to open the live site in a new tab.</p>
+    <div class="projects">
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/ABOUT-THE-UNIVERSE/" target="_blank" rel="noopener" aria-label="Open About the Universe">
+          <img src="img/universe.jpg" alt="About the Universe website: a galaxy photo next to a paragraph about space, with a planet navigation bar" width="960" height="406" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>About the Universe</h3>
+          <p>A space page with a link for each planet, plus sections on satellites, telescopes, meteors, black holes and the future of space.</p>
+          <div class="chips"><span class="chip">Education</span><span class="chip">Space</span></div>
+          <a class="visit" href="https://ganna612.github.io/ABOUT-THE-UNIVERSE/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/eCapitall/" target="_blank" rel="noopener" aria-label="Open eCapital">
+          <img src="img/ecapital.jpg" alt="eCapital website: a purple landing page with a headline, an orange Get started button and three phone mockups" width="960" height="407" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>eCapital</h3>
+          <p>A landing page for a trading app, with a navigation bar, a big headline, a Get started button and phone mockups.</p>
+          <div class="chips"><span class="chip">Landing page</span><span class="chip">App</span></div>
+          <a class="visit" href="https://ganna612.github.io/eCapitall/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/SCHOOL-PLATFROM/" target="_blank" rel="noopener" aria-label="Open School Platform">
+          <img src="img/school.jpg" alt="School platform website: a dark blue landing page with a headline about growing your skills and three student portraits" width="960" height="406" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>School Platform</h3>
+          <p>A landing page for an online learning platform with sign up buttons and ideas for improving education.</p>
+          <div class="chips"><span class="chip">Landing page</span><span class="chip">Education</span></div>
+          <a class="visit" href="https://ganna612.github.io/SCHOOL-PLATFROM/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/MENU1/" target="_blank" rel="noopener" aria-label="Open Coffee and Dessert Menu">
+          <img src="img/coffee.jpg" alt="Coffee menu website: pink cards for lungo, dalgona, iced and filter coffee, each with a price and a buy now button" width="960" height="407" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>Coffee &amp; Dessert Menu</h3>
+          <p>A menu with cards for coffees and desserts. Each card has a photo, a price and a Buy now button.</p>
+          <div class="chips"><span class="chip">Menu</span><span class="chip">Food</span></div>
+          <a class="visit" href="https://ganna612.github.io/MENU1/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/MENU3/" target="_blank" rel="noopener" aria-label="Open Ramen Delivery">
+          <img src="img/ramen.jpg" alt="Ramen delivery website: an order summary and a green ramen card over a full-screen food illustration" width="960" height="404" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>Ramen Delivery</h3>
+          <p>A food delivery page that shows an order, a track delivery button and a ramen offer on a full-screen food background.</p>
+          <div class="chips"><span class="chip">Delivery</span><span class="chip">Food</span></div>
+          <a class="visit" href="https://ganna612.github.io/MENU3/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/SEPT-RAA/" target="_blank" rel="noopener" aria-label="Open SEPTÉRA">
+          <img src="img/septera.jpg" alt="SEPTÉRA website: a dark starry page with a glowing SEPTÉRA title, the line Seven Minds. One Universe. and an Enter the Universe button" width="960" height="407" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>SEPTÉRA</h3>
+          <p>An AI concept with seven different "minds" to choose from. Pick one and start a conversation with its point of view.</p>
+          <div class="chips"><span class="chip">Concept</span><span class="chip">AI</span></div>
+          <a class="visit" href="https://ganna612.github.io/SEPT-RAA/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://ganna612.github.io/MENU/" target="_blank" rel="noopener" aria-label="Open Fast Food Landing Page">
+          <img src="img/fastfood.jpg" alt="Fast food landing page: a green page with a plate of falafel, Buy now and See menu buttons and three menu cards" width="960" height="407" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>Fast Food Landing Page</h3>
+          <p>A landing page for a fast food business with a hero banner and three menu cards.</p>
+          <div class="chips"><span class="chip">Landing page</span><span class="chip">Food</span></div>
+          <a class="visit" href="https://ganna612.github.io/MENU/" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">Programming languages and tools I use.</p>
+    <div class="skills">
+      <span class="chip">HTML</span>
+      <span class="chip">CSS</span>
+      <span class="chip">C++</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Python</span>
+      <span class="chip">AI tools</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Want to say hi or give feedback on one of my sites? Send me an email.</p>
+    <div class="contact">
+      <div class="mails">
+        <div class="mailrow"><span class="mail">eltaheryganna@gmail.com</span><button class="btn copy" type="button">Copy</button></div>
+        <div class="mailrow"><span class="mail">geltahery@gmail.com</span><button class="btn copy" type="button">Copy</button></div>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="https://github.com/Ganna612" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ganna-el-tahery-6a2aa8395" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Ganna El-Tahery</span>
+    <span>Built with HTML, CSS and JavaScript</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('button.copy');
+  Array.prototype.forEach.call(btns, function (btn) {
+    var mail = btn.parentNode.querySelector('.mail');
+    btn.addEventListener('click', function () {
+      var text = mail.textContent;
+      function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(mail);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Press copy';
+      }
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
